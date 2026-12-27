@@ -16,5 +16,5 @@ jobs:
     - name: Install devenv.sh
       run: nix profile add nixpkgs#devenv
     # The tests don't need a language server, and building one can take hours
-    # when devenv-nixpkgs is ahead of the binary cache.
+    # if not cached
     - run: devenv --option languages.haskell.lsp.enable:bool false shell ./scripts/tests.sh
