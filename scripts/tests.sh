@@ -19,6 +19,9 @@ checkfile() {
 }
 
 pushd $WORKDIR/elm-todomvc
+  # elm refuses to build an application whose elm-version isn't exactly its own
+  ELM_VERSION=$(nix-instantiate --eval --raw -E '(import <nixpkgs> {}).elmPackages.elm.version')
+  sed -i "s/\"elm-version\": \"[^\"]*\"/\"elm-version\": \"$ELM_VERSION\"/" elm.json
   $ELM2NIX init > default.nix
   $ELM2NIX convert > elm-srcs.nix
   $ELM2NIX snapshot
